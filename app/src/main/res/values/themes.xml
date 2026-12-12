@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.Hermes" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">#06020c</item>
+        <item name="android:statusBarColor">#0b0610</item>
+    </style>
+</resources>

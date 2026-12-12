@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hermes vpn</title>
+    <style>
+        :root {
+            --bg-color: #06020c;
+            --card-bg: rgba(20, 8, 35, 0.85);
+            --primary-pink: #ff2a85;
+            --accent-purple: #b000ff;
+            --text-color: #ffffff;
+            --text-muted: #d0bfff;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 20%, rgba(176, 0, 255, 0.15), transparent 60%);
+        }
+        .header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--card-bg);
+            padding: 12px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 42, 133, 0.3);
+            box-shadow: 0 0 15px rgba(176, 0, 255, 0.25);
+        }
+        .logo-area { display: flex; align-items: center; gap: 12px; }
+        .logo-area img { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--primary-pink); }
+        .logo-area span { font-size: 18px; font-weight: bold; color: #fff; text-shadow: 0 0 8px var(--primary-pink); }
+        
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            width: 100%;
+            max-width: 400px;
+            margin: auto 0;
+        }
+        
+        .connect-btn {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 4px solid var(--primary-pink);
+            background: radial-gradient(circle, rgba(255,42,133,0.3) 0%, rgba(20,8,35,0.9) 80%);
+            color: #fff;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(255, 42, 133, 0.5), inset 0 0 20px rgba(176, 0, 255, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .connect-btn.connected {
+            border-color: #00ffcc;
+            box-shadow: 0 0 35px rgba(0, 255, 204, 0.6), inset 0 0 20px rgba(0, 255, 204, 0.4);
+            background: radial-gradient(circle, rgba(0,255,204,0.3) 0%, rgba(20,8,35,0.9) 80%);
+        }
+        .status-text {
+            font-size: 16px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+        
+        .controls-card {
+            width: 100%;
+            background: var(--card-bg);
+            padding: 16px;
+            border-radius: 18px;
+            border: 1px solid rgba(176, 0, 255, 0.3);
+            box-shadow: 0 0 15px rgba(255, 42, 133, 0.15);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        select, .action-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 42, 133, 0.4);
+            background: rgba(10, 4, 18, 0.9);
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            text-align: center;
+        }
+        .action-btn {
+            background: linear-gradient(135deg, var(--primary-pink), var(--accent-purple));
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(255, 42, 133, 0.4);
+            transition: opacity 0.2s;
+        }
+        .action-btn:active { opacity: 0.8; }
+        
+        .banner {
+            width: 100%;
+            background: linear-gradient(135deg, rgba(255,42,133,0.2), rgba(176,0,255,0.2));
+            padding: 12px;
+            border-radius: 14px;
+            border: 1px dashed var(--primary-pink);
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+        
+        .footer {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 15px;
+        }
+        .footer a { color: var(--primary-pink); text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo-area">
+            <img src="logo.png" alt="Logo">
+            <span>Hermes vpn</span>
+        </div>
+        <div style="font-size: 13px; color: #00ffcc;" id="ping-badge">● آماده</div>
+    </div>
+
+    <div class="main-container">
+        <button id="connect-btn" class="connect-btn" onclick="toggleConnect()">
+            <span id="conn-icon">⚡</span>
+            <span id="conn-title">اتصال</span>
+        </button>
+        <div class="status-text" id="status-msg">یک سرور انتخاب کنید</div>
+
+        <div class="controls-card">
+            <select id="server-select">
+                <option value="">در حال بارگذاری سرورها...</option>
+            </select>
+            <button class="action-btn" onclick="updateServers()">به‌روزرسانی سرورها (ساب)</button>
+        </div>
+
+        <div class="banner" onclick="openTelegram()">
+            📢 اطلاع‌رسانی مهم را از کانال تلگرام ما دریافت کنید!
+        </div>
+    </div>
+
+    <div class="footer">
+        ساخته شده با ❤️ توسط <a href="https://t.me/Meowhub2" target="_blank">@Meowhub2</a>
+    </div>
+
+    <script>
+        let isConnected = false;
+        const subUrl = "https://raw.githubusercontent.com/iampedii/whitedns-sub/main/base64.txt";
+
+        async function updateServers() {
+            const select = document.getElementById('server-select');
+            select.innerHTML = '<option>در حال دریافت سرورها...</option>';
+            try {
+                const res = await fetch(subUrl);
+                const text = await res.text();
+                // If base64 encoded
+                let decoded = text;
+                try {
+                    decoded = atob(text.trim());
+                } catch(e) {}
+                
+                const lines = decoded.split('\n').filter(l => l.trim().length > 0);
+                select.innerHTML = '';
+                if (lines.length === 0) {
+                    select.innerHTML = '<option>سروری یافت نشد</option>';
+                    return;
+                }
+                lines.forEach((line, index) => {
+                    let name = "سرور رایگان " + (index + 1);
+                    if (line.includes('#')) {
+                        try {
+                            name = decodeURIComponent(line.split('#')[1]);
+                        } catch(e) {}
+                    }
+                    const opt = document.createElement('option');
+                    opt.value = line;
+                    opt.textContent = name;
+                    select.appendChild(opt);
+                });
+                document.getElementById('status-msg').textContent = lines.length + ' سرور بارگذاری شد';
+            } catch(e) {
+                select.innerHTML = '<option>خطا در دریافت سرورها</option>';
+                document.getElementById('status-msg').textContent = 'خطا در اتصال به اینترنت';
+            }
+        }
+
+        function toggleConnect() {
+            isConnected = !isConnected;
+            const btn = document.getElementById('connect-btn');
+            const title = document.getElementById('conn-title');
+            const icon = document.getElementById('conn-icon');
+            const status = document.getElementById('status-msg');
+            const badge = document.getElementById('ping-badge');
+
+            if (isConnected) {
+                btn.classList.add('connected');
+                title.textContent = 'قطع';
+                icon.textContent = '✓';
+                status.textContent = 'متصل شد';
+                badge.textContent = '● متصل';
+                badge.style.color = '#00ffcc';
+            } else {
+                btn.classList.remove('connected');
+                title.textContent = 'اتصال';
+                icon.textContent = '⚡';
+                status.textContent = 'قطع شده';
+                badge.textContent = '● آماده';
+                badge.style.color = '#00ffcc';
+            }
+        }
+
+        function openTelegram() {
+            window.location.href = "https://t.me/Meowhub2";
+        }
+
+        window.onload = updateServers;
+    </script>
+</body>
+</html>
